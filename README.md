@@ -85,21 +85,23 @@ Supabase REST API
 
 ```
 lib/
+├── config/
 ├── core/
-│   ├── constants/      # api constants, colors
+│   ├── constants/      # api constants
 │   ├── di/             # GetIt registration
 │   ├── services/       # ApiService, StorageService, ApiException
 │   ├── utils/          # validators
-│   └── widgets/        # shared widgets
+│   ├── widgets/        # shared widgets
+│   └── app_color.dart  # color palette
+├── main.dart
 └── feature/
     ├── auth/
     ├── home_page/
     ├── products/
     ├── movment/
     ├── profile/
-    └── dash board/
-        ├── data/            # models + repositories
-        └── represintation/  # provider + view + widget
+    ├── dash board/     # bottom navigation shell
+    └── splash_page/
 ```
 
 Each repository has an **abstract class** (the contract) and an **implementation**. Providers depend only on the abstract class, and GetIt provides the implementation.
