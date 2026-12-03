@@ -1,0 +1,65 @@
+import 'package:flutter/material.dart';
+import 'package:stockly/core/app_color.dart';
+import 'package:stockly/feature/home_page/represintation/view/home_page_view.dart';
+import 'package:stockly/feature/products/represintation/view/products_page_view.dart';
+import 'package:stockly/feature/movment/represintation/view/movment_page_view.dart';
+import 'package:stockly/feature/profile/representation/view/profile_page_view.dart';
+
+class DashboardScreen extends StatefulWidget {
+  const DashboardScreen({super.key});
+
+  @override
+  State<DashboardScreen> createState() => _DashboardScreenState();
+}
+
+class _DashboardScreenState extends State<DashboardScreen> {
+  int _pageNumber = 0;
+
+  @override
+  Widget build(BuildContext context) {
+    // Built here (not static const) because Home needs a callback.
+    final pages = <Widget>[
+      HomeScreen(onViewAll: () => setState(() => _pageNumber = 1)),
+      const ProductsScreen(),
+      const MovementsScreen(),
+      const ProfileScreen(),
+    ];
+
+    return Scaffold(
+      backgroundColor: AppColors.background,
+      body: IndexedStack(
+        index: _pageNumber,
+        children: pages,
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        currentIndex: _pageNumber,
+        onTap: (value) => setState(() => _pageNumber = value),
+        type: BottomNavigationBarType.fixed,
+        backgroundColor: AppColors.surface,
+        selectedItemColor: AppColors.primary,
+        unselectedItemColor: AppColors.textSecondary,
+        items: const [
+          BottomNavigationBarItem(
+            icon: Icon(Icons.dashboard_outlined),
+            activeIcon: Icon(Icons.dashboard),
+            label: 'Home',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.inventory_2_outlined),
+            activeIcon: Icon(Icons.inventory_2),
+            label: 'Products',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.swap_horiz),
+            label: 'Movements',
+          ),
+          BottomNavigationBarItem(
+            icon: Icon(Icons.person_outline),
+            activeIcon: Icon(Icons.person),
+            label: 'Profile',
+          ),
+        ],
+      ),
+    );
+  }
+}
